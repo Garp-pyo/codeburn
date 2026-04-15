@@ -1,36 +1,47 @@
-import { readFile, writeFile, mkdir } from 'fs/promises'
-import { join } from 'path'
-import { homedir } from 'os'
+import { readFile, writeFile, mkdir } from "fs/promises";
+import { join } from "path";
+import { homedir } from "os";
 
 export type CodeburnConfig = {
   currency?: {
-    code: string
-    symbol?: string
-  }
-}
+    code: string;
+    symbol?: string;
+  };
+  budget?: {
+    daily?: number;
+    monthly?: number;
+  };
+  slack?: {
+    webhookUrl: string;
+  };
+};
 
 function getConfigDir(): string {
-  return join(homedir(), '.config', 'codeburn')
+  return join(homedir(), ".config", "codeburn");
 }
 
 function getConfigPath(): string {
-  return join(getConfigDir(), 'config.json')
+  return join(getConfigDir(), "config.json");
 }
 
 export async function readConfig(): Promise<CodeburnConfig> {
   try {
-    const raw = await readFile(getConfigPath(), 'utf-8')
-    return JSON.parse(raw) as CodeburnConfig
+    const raw = await readFile(getConfigPath(), "utf-8");
+    return JSON.parse(raw) as CodeburnConfig;
   } catch {
-    return {}
+    return {};
   }
 }
 
 export async function saveConfig(config: CodeburnConfig): Promise<void> {
-  await mkdir(getConfigDir(), { recursive: true })
-  await writeFile(getConfigPath(), JSON.stringify(config, null, 2) + '\n', 'utf-8')
+  await mkdir(getConfigDir(), { recursive: true });
+  await writeFile(
+    getConfigPath(),
+    JSON.stringify(config, null, 2) + "\n",
+    "utf-8",
+  );
 }
 
 export function getConfigFilePath(): string {
-  return getConfigPath()
+  return getConfigPath();
 }
