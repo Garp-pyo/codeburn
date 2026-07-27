@@ -22,6 +22,9 @@ docs/superpowers/
 *.pem
 *.key
 
+# Claude Code local settings (personal, not shared)
+.claude/settings.local.json
+
 # Debug / logs
 *.log
 npm-debug.log*
